@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090609"><link rel="manifest" href="manifest.json">
+<title>NEON // Calisthenics</title>
+<style>
+:root{--bg:#080608;--panel:#130b0e;--panel2:#1b0d12;--red:#ff263d;--red2:#9e1023;--text:#f5e9eb;--muted:#a78d93;--line:#49202a;--green:#8dffbd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#53101d 0,transparent 48%),var(--bg);color:var(--text);font:15px system-ui, sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,#ff3140 4px,transparent 5px);z-index:3}
+header{padding:24px 18px 12px;border-bottom:1px solid var(--line)}.eyebrow{color:var(--red);font-size:10px;letter-spacing:3px;font-weight:800}.brand{font-size:27px;font-weight:950;letter-spacing:1px;margin:5px 0}.brand span{color:var(--red);text-shadow:0 0 18px #ff263d88}.sub{color:var(--muted);font-size:12px}
+main{max-width:720px;margin:auto;padding:15px;display:grid;gap:14px}.panel{background:linear-gradient(145deg,#1b0d12ed,#0e090bed);border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:0 8px 30px #0007}
+.hero{border-color:#8f172a;background:linear-gradient(120deg,#3a0b16,#160a10 75%)}.hero h2{margin:5px 0;font-size:20px}.stats{display:flex;justify-content:space-between;margin-top:16px}.stat strong{display:block;font-size:25px}.stat small,.muted{color:var(--muted)}.bar{height:7px;background:#4b1b25;border-radius:20px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red);box-shadow:0 0 12px var(--red);width:0}
+h3{font-size:14px;letter-spacing:1px;text-transform:uppercase;margin:0 0 12px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{border:1px solid var(--line);background:#10090c;color:var(--muted);border-radius:9px;padding:10px 2px;font-size:11px}.day.active{border-color:var(--red);color:white;background:#48101c;box-shadow:inset 0 0 15px #ff263d22}.day.done{color:var(--green)}
+.exercise{border-top:1px solid #38202a;padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:8px}.exercise:first-child{border:0}.exercise b{font-size:14px}.exercise small{display:block;color:var(--muted);margin-top:3px}.sets{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}.set{background:#211016;border:1px solid #5d2532;color:#dcbfc5;border-radius:7px;padding:7px 9px;font-size:11px}.set.checked{background:#153323;border-color:#398456;color:var(--green)}
+button{font:inherit;cursor:pointer}.primary{background:var(--red);color:white;border:0;border-radius:9px;padding:12px 14px;font-weight:800;box-shadow:0 0 18px #ff263d30}.secondary{background:#1b1014;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px}.actions{display:flex;gap:8px;margin-top:12px}.actions button{flex:1}
+.timer{text-align:center;padding:8px}.time{font-size:54px;font-weight:900;letter-spacing:2px;color:var(--red);text-shadow:0 0 22px #ff263d66;font-variant-numeric:tabular-nums}.presets{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:10px 0}.presets button{padding:7px 12px}.footer{text-align:center;color:var(--muted);font-size:10px;letter-spacing:2px;padding:10px}
+@media(min-width:600px){main{grid-template-columns:1fr 1fr}.hero,.week,.workout{grid-column:span 2}}
+</style></head>
+<body>
+<header><div class="eyebrow">PERSONAL TRAINING SYSTEM // 001</div><div class="brand">NEON <span>CALISTHENICS</span></div><div class="sub">FORÇA • CONSISTÊNCIA • EVOLUÇÃO</div></header>
+<main>
+<section class="panel hero"><div class="eyebrow">OBJETIVO ATIVO</div><h2>Construa sua força.</h2><div class="sub">Um treino de cada vez. Sem pressa, sem desistir.</div><div class="stats"><div class="stat"><strong id="count">0</strong><small>treinos concluídos</small></div><div class="stat"><strong id="pct">0%</strong><small>meta semanal</small></div></div><div class="bar"><i id="progress"></i></div></section>
+<section class="panel week"><h3>▰ Agenda semanal</h3><div class="days" id="days"></div><p class="muted" style="font-size:11px;margin-bottom:0">Toque em um dia para consultar o treino. Descanso também faz parte da evolução.</p></section>
+<section class="panel workout"><div class="eyebrow">SESSÃO SELECIONADA</div><h2 id="title" style="margin:5px 0">Segunda-feira</h2><div class="sub" id="desc"></div><div id="exercises" style="margin-top:12px"></div><div class="actions"><button class="primary" id="finish">Finalizar sessão</button><button class="secondary" id="reset">Zerar séries</button></div><div class="muted" id="status" style="font-size:11px;margin-top:10px"></div></section>
+<section class="panel"><h3>◷ Cronômetro de descanso</h3><div class="timer"><div class="time" id="time">01:30</div><div class="sub" id="timerLabel">Pronto para descansar</div></div><div class="presets"><button class="secondary" data-sec="30">30s</button><button class="secondary" data-sec="60">60s</button><button class="secondary" data-sec="90">90s</button><button class="secondary" data-sec="120">120s</button></div><div class="actions"><button class="primary" id="toggle">Iniciar</button><button class="secondary" id="timerReset">Reiniciar</button></div></section>
+<section class="panel"><h3>▤ Histórico</h3><div class="stats"><div class="stat"><strong id="weekCount">0/5</strong><small>treinos na semana</small></div><div class="stat"><strong id="setsCount">0</strong><small>séries marcadas</small></div></div><p class="muted" style="font-size:11px">Seus registros ficam salvos neste dispositivo.</p></section>
+<div class="footer">NEON CALISTHENICS // KEEP MOVING</div>
+</main>
+<script>
+const plans=[
+{name:"Segunda-feira",short:"SEG",desc:"Peito, ombros e tríceps",items:[["Flexão tradicional",3,"5–8 repetições"],["Flexão inclinada ou com joelhos",2,"8–12 repetições"],["Pike push-up",2,"5–8 repetições"]]},
+{name:"Terça-feira",short:"TER",desc:"Pernas e abdômen",items:[["Agachamento",3,"12 repetições"],["Afundo reverso",2,"8 por perna"],["Elevação pélvica",3,"12 repetições"],["Prancha",2,"20 segundos"]]},
+{name:"Quarta-feira",short:"QUA",desc:"Recuperação ativa",items:[["Caminhada leve",1,"10–15 minutos"],["Mobilidade de ombros e quadril",1,"5 minutos"]]},
+{name:"Quinta-feira",short:"QUI",desc:"Corpo inteiro",items:[["Flexão tradicional",3,"5–8 repetições"],["Agachamento",3,"12 repetições"],["Superman",2,"12 repetições"],["Dead bug",2,"10 por lado"]]},
+{name:"Sexta-feira",short:"SEX",desc:"Condicionamento e mobilidade",items:[["Polichinelos",2,"30 segundos"],["Bird dog",2,"10 por lado"],["Mobilidade geral",1,"5–10 minutos"]]},
+{name:"Sábado",short:"SÁB",desc:"Descanso",items:[]},{name:"Domingo",short:"DOM",desc:"Descanso",items:[]}];
+let day=new Date().getDay();day=day===0?6:day-1;let data=JSON.parse(localStorage.getItem("neon-data")||'{"checks":{},"completed":{}}'),seconds=90,tick=null;
+const $=id=>document.getElementById(id),save=()=>localStorage.setItem("neon-data",JSON.stringify(data)),k=(d,i,s)=>`${d}-${i}-${s}`;
+function render(){let p=plans[day];$("title").textContent=p.name;$("desc").textContent=p.desc;$("days").innerHTML=plans.map((x,i)=>`<button class="day ${i===day?'active':''} ${data.completed[i]?'done':''}" data-day="${i}">${x.short}<br>${data.completed[i]?'✓':x.items.length?'●':'○'}</button>`).join("");document.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{day=+b.dataset.day;render()});
+$("exercises").innerHTML=p.items.length?p.items.map((x,i)=>`<div class="exercise"><div><b>${x[0]}</b><small>${x[1]} séries • ${x[2]}</small><div class="sets">${Array.from({length:x[1]},(_,s)=>`<button class="set ${data.checks[k(day,i,s)]?'checked':''}" data-set="${i}-${s}">${data.checks[k(day,i,s)]?'✓':'Série '+(s+1)}</button>`).join("")}</div></div></div>`).join(""):'<p class="muted">Dia de descanso. Recupere-se e volte mais forte.</p>';
+document.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{let [i,s]=b.dataset.set.split("-").map(Number),key=k(day,i,s);data.checks[key]=!data.checks[key];save();render()});
+$("finish").disabled=!p.items.length;$("finish").textContent=data.completed[day]?"Sessão concluída ✓":"Finalizar sessão";$("status").textContent=data.completed[day]?"Sessão registrada!":"Marque as séries e finalize quando terminar.";stats()}
+function stats(){let n=Object.values(data.completed).filter(Boolean).length,sets=Object.values(data.checks).filter(Boolean).length;$("count").textContent=n;$("pct").textContent=Math.round(n/5*100)+"%";$("progress").style.width=Math.min(100,n/5*100)+"%";$("weekCount").textContent=n+"/5";$("setsCount").textContent=sets}
+$("finish").onclick=()=>{if(!plans[day].items.length)return;let complete=plans[day].items.every((x,i)=>Array.from({length:x[1]},(_,s)=>data.checks[k(day,i,s)]).every(Boolean));if(!complete){$("status").textContent="Ainda faltam séries. Você pode finalizar quando concluir tudo.";return}data.completed[day]=true;save();render()};
+$("reset").onclick=()=>{plans[day].items.forEach((x,i)=>Array.from({length:x[1]},(_,s)=>delete data.checks[k(day,i,s)]));delete data.completed[day];save();render()};
+function display(){$("time").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")}
+document.querySelectorAll("[data-sec]").forEach(b=>b.onclick=()=>{pause();seconds=+b.dataset.sec;display()});
+function pause(){clearInterval(tick);tick=null;$("toggle").textContent="Continuar"}
+$("toggle").onclick=()=>{if(tick){pause();return}$("toggle").textContent="Pausar";$("timerLabel").textContent="Descansando…";tick=setInterval(()=>{seconds--;display();if(seconds<=0){pause();$("timerLabel").textContent="Descanso concluído! Próxima série.";seconds=90;display();if(navigator.vibrate)navigator.vibrate([200,100,200])}},1000)};
+$("timerReset").onclick=()=>{pause();seconds=90;display();$("timerLabel").textContent="Pronto para descansar"};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});render();display();
+</script></body></html>

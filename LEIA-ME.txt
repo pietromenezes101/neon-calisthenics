@@ -1,0 +1,12 @@
+NEON CALISTHENICS — projeto inicial
+Inclui interface cyberpunk vermelho/preto, agenda semanal, séries marcáveis, cronômetro e histórico local.
+
+COMO TESTAR:
+1. Extraia a pasta.
+2. Abra index.html em um navegador moderno para testar.
+3. Para instalar como PWA no Android, publique a pasta em um endereço HTTPS e abra no Chrome; use o menu > Instalar aplicativo / Adicionar à tela inicial.
+
+IMPORTANTE:
+Esta entrega é o código-fonte de uma versão web instalável (PWA), não um APK compilado.
+Para gerar um APK Android será necessário empacotar o projeto e compilar/assinar com Android Studio ou um serviço de build Android.
+Os registros ficam salvos no armazenamento local do navegador/dispositivo; limpar os dados do navegador pode apagá-los.
