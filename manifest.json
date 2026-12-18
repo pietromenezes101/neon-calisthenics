@@ -1,0 +1,11 @@
+{
+  "name": "NEON Calisthenics",
+  "short_name": "NEON",
+  "description": "Seu treinamento de calistenia.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#ff003c",
+  "orientation": "portrait",
+  "icons": []
+}
